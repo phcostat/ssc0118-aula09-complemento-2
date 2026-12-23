@@ -1,0 +1,91 @@
+Aula 09 – Complemento de 2
+Aluno: Pedro Henrique Costa Teixeira
+
+------------------------------------
+Objetivo do projeto:
+
+Implementar e testar um circuito capaz de realizar operações de soma e subtração entre duas palavras de 4 bits com sinal, utilizando a técnica de complemento de 2. O usuário fornece os operandos no formato convencional (4 bits de magnitude e 1 bit de sinal para cada número) e seleciona, por meio de um botão, se a operação será soma ou subtração. O resultado é convertido novamente para representação usual (magnitude e sinal separados) e exibido em displays de 7 segmentos.
+
+------------------------------------
+Lógica utilizada:
+
+O circuito foi desenvolvido reutilizando os blocos criados nas aulas anteriores, especialmente o Somador Completo (Aula 05) e o Decodificador para Display de 7 Segmentos (Aula 04). A ideia central consiste em transformar a operação desejada em uma soma utilizando a representação em complemento de 2.
+
+Inicialmente, cada operando possui um bit de sinal independente da magnitude. Quando o sinal de um número indica valor negativo, seus quatro bits de magnitude passam por portas XOR, que realizam a inversão bit a bit, e em seguida um 1 é adicionado ao bit menos significativo por meio do primeiro somador completo da cascata, completando a formação do complemento de 2. Dessa forma, tanto números positivos quanto negativos podem ser tratados uniformemente pelo circuito de soma.
+
+O botão Operacao controla se o segundo operando será utilizado diretamente (adição) ou se terá seu sinal efetivamente invertido antes do processamento (subtração). Assim, a expressão X − Y é convertida internamente em X + (−Y), explorando a propriedade do complemento de 2 e permitindo utilizar praticamente a mesma estrutura para ambas as operações.
+
+Após a soma em complemento de 2, o circuito verifica o bit de sinal do resultado. Caso o valor obtido seja negativo, uma nova etapa converte esse resultado novamente para magnitude positiva, invertendo os bits por meio de portas XOR e adicionando uma unidade através de outra cadeia de somadores completos. Assim, o usuário visualiza a resposta em formato convencional: magnitude nos displays e indicação de sinal por um LED dedicado.
+
+Foram utilizados ainda indicadores luminosos para informar ao usuário qual operação está ativa (soma ou subtração) e para exibir corretamente o sinal do resultado obtido. Os displays de 7 segmentos mostram exclusivamente os quatro bits de magnitude em hexadecimal, enquanto os LEDs complementam a informação indicando se o número apresentado é positivo ou negativo.
+
+--------------------------
+Placa utilizada
+Placa Pequena (DE0-CV)
+Cyclone V: 5CEBA4F23C7
+--------------------------
+
+Inputs:
+
+Y0 – PIN_U13
+Y1 – PIN_V13
+Y2 – PIN_T13
+Y3 – PIN_T12
+Y4 (Sinal de Y) – PIN_AA15
+X0 – PIN_AB15
+X1 – PIN_AA14
+X2 – PIN_AA13
+X3 – PIN_AB13
+X4 (Sinal de X) – PIN_AB12
+Operacao (Soma/Subtração) – PIN_U7
+
+------------------------
+Outputs:
+
+Display do Operando Y
+A – PIN_U20
+B – PIN_Y20
+C – PIN_V20
+D – PIN_U16
+E – PIN_U15
+F – PIN_Y15
+G – PIN_P9
+Indicador de sinal – PIN_W19
+
+
+Display do Operando X
+A2 – PIN_Y19
+B2 – PIN_AB17
+C2 – PIN_AA10
+D2 – PIN_Y14
+E2 – PIN_V14
+F2 – PIN_AB22
+G2 – PIN_AB21
+Indicador de sinal – PIN_V19
+
+
+Display do Resultado
+A3 – PIN_U21
+B3 – PIN_V21
+C3 – PIN_W22
+D3 – PIN_W21
+E3 – PIN_Y22
+F3 – PIN_Y21
+G3 – PIN_AA22
+Indicador de sinal – PIN_N2
+
+
+Display auxiliar do resultado convertido
+A4 – PIN_AA20
+B4 – PIN_AB20
+C4 – PIN_AA19
+D4 – PIN_AA18
+E4 – PIN_AB18
+F4 – PIN_AA17
+G4 – PIN_U22
+
+
+LEDs de controle
+Indicador da operação (indicadorOp) – PIN_L1
+Indicador auxiliar da operação (indicadorOp2) – PIN_AA2
+LED adicional de estado – PIN_U1
